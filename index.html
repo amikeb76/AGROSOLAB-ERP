@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#16382f" />
+    <title>AGROSOLAB ERP</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="mark">AG</span>
+        <div>
+          <span>Laboratoire d'analyse agricole</span>
+          <strong>AGROSOLAB ERP</strong>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Modules ERP">
+        <button class="active" type="button" data-view="dashboard">Tableau</button>
+        <button type="button" data-view="samples">Échantillons</button>
+        <button type="button" data-view="clients">Clients</button>
+        <button type="button" data-view="analyses">Analyses</button>
+        <button type="button" data-view="results">Résultats</button>
+        <button type="button" data-view="billing">Facturation</button>
+      </nav>
+    </aside>
+
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">AGROSOLAB · ERP laboratoire d'analyse agricole</p>
+          <h1 id="view-title">Tableau de bord</h1>
+        </div>
+        <button id="new-sample" class="primary-button" type="button">Nouvel échantillon</button>
+      </header>
+
+      <section class="search-panel">
+        <label for="search">Recherche rapide</label>
+        <input id="search" type="search" placeholder="Client, culture, lot, analyse, statut..." />
+      </section>
+
+      <section id="dashboard" class="view active"></section>
+      <section id="samples" class="view"></section>
+      <section id="clients" class="view"></section>
+      <section id="analyses" class="view"></section>
+      <section id="results" class="view"></section>
+      <section id="billing" class="view"></section>
+    </main>
+
+    <dialog id="sample-dialog">
+      <form id="sample-form" class="dialog-card" method="dialog">
+        <div class="dialog-head">
+          <h2>Nouvel échantillon</h2>
+          <button class="ghost-button" value="cancel" type="submit">Fermer</button>
+        </div>
+        <div class="form-grid">
+          <label>Client<input name="client" required /></label>
+          <label>Ferme / Site<input name="site" required /></label>
+          <label>Type<select name="type"><option>Sol</option><option>Eau</option><option>Feuille</option><option>Compost</option><option>Engrais</option></select></label>
+          <label>Culture<input name="crop" placeholder="Maïs, blé, tomate..." /></label>
+          <label>Analyse<select name="analysis"><option>Fertilité complète</option><option>pH et salinité</option><option>NPK</option><option>Métaux lourds</option><option>Microbiologie</option></select></label>
+          <label>Priorité<select name="priority"><option>Normale</option><option>Urgente</option><option>Critique</option></select></label>
+          <label class="wide">Notes<textarea name="notes" rows="3"></textarea></label>
+        </div>
+        <button class="primary-button" type="submit">Créer le dossier</button>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
